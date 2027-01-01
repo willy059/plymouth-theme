@@ -6,6 +6,7 @@ Each theme is one folder, ready to copy.
 | Theme | Preview |
 |---|---|
 | [**sakura-long**](sakura-long): Japanese cherry blossoms falling on a dark grey background | ![sakura-long](previews/sakura-long.gif) |
+| [**sakura-outline**](sakura-outline): the same blossoms, as white outlines only | ![sakura-outline](previews/sakura-outline.gif) |
 
 ## Install
 
@@ -42,19 +43,21 @@ sudo rm -r /usr/share/plymouth/themes/sakura-long
 
 ## About the themes
 
-### sakura-long
+### sakura-long and sakura-outline
 
 - 1920x1080 at 30 images per second, with a matching password prompt.
+  The blossoms are hidden while a password is typed.
 - Plymouth does not stretch the animation: it fills a 1080p screen and is centred on larger
   ones, where the blossoms fade out before the edges. 4K is untested.
-- It keeps the screen for about 6.5 seconds (measured on one computer), including about
+- They keep the screen for about 6.5 seconds (measured on one computer), including about
   1.5 seconds of plain grey while the images load. A faster boot waits for the end.
-- It uses about 1.2 GB of memory while it is shown. Not recommended with 4 GB or less.
-- The images are drawn by `sources/sakura-long/generate.py` (Python 3, NumPy, Pillow).
+- They use about 1.2 GB of memory while they are shown. Not recommended with 4 GB or less.
+- The images are drawn by `sources/sakura-long/generate.py` (Python 3, NumPy, Pillow);
+  add `outline` after the command for `sakura-outline`.
   Use `END` to change the duration, and keep `LOOP = 60`: Plymouth always plays the loop in
   2 seconds and skips images if there are more.
 
 ## License
 
-Each theme has its own `LICENSE` file. `sakura-long` and its sources are
-[CC0 1.0](sakura-long/LICENSE) (public domain).
+Each theme has its own `LICENSE` file. `sakura-long`, `sakura-outline` and their
+sources are [CC0 1.0](sakura-long/LICENSE) (public domain).

@@ -4,16 +4,21 @@
 Plymouth's two-step engine loops the throbber images during the boot, then always
 finishes the loop and plays the animation images: the theme keeps the screen for a
 few seconds, however fast the computer starts. The engine never scales them.
+
+generate.py            sakura-long
+generate.py outline    sakura-outline, white outlines only
 """
 import math
 import random
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-OUT = Path(__file__).resolve().parents[2] / "sakura-long"
+OUTLINE = sys.argv[1:] == ["outline"]
+OUT = Path(__file__).resolve().parents[2] / ("sakura-outline" if OUTLINE else "sakura-long")
 W, H = 1920, 1080
 BORDER = 130  # where blossoms appear and vanish
 LOOP = 60  # the engine always plays the loop in 2 seconds: with more than 60, it skips some
@@ -26,6 +31,8 @@ FLAT = 512
 LIFE = 2   # loops from the moment a blossom appears until it vanishes
 # layer: paths, pixels per image, flower size, petal size, opacity
 LAYERS = [(18, 2.4, 50, 28, 0.50), (15, 3.2, 78, 43, 0.78), (9, 4.0, 116, 62, 1.0)]
+if OUTLINE:  # thin lines need more light
+    LAYERS = [(*layer[:4], opacity) for layer, opacity in zip(LAYERS, (0.68, 0.88, 1.0))]
 
 
 SIZE = 1024  # drawing size, reduced afterwards
@@ -101,6 +108,27 @@ def draw_petal():
     return img
 
 
+def draw_outline(kind, size):
+    """White line of an even width on the screen, filled with the background colour."""
+    width = (1.0 + size / 90 if kind == "flower" else 1.0 + size / 55) * SIZE / size
+    img = np.zeros((SIZE, SIZE, 4), np.float32)
+    turns = [i * 2 * math.pi / 5 for i in range(5)] if kind == "flower" else [None]
+    for a in turns:
+        if a is None:
+            u, v = X * 0.56, (0.92 - Y) / 1.84
+        else:
+            v = (X * math.sin(a) - Y * math.cos(a)) / 0.96
+            u = (X * math.cos(a) + Y * math.sin(a)) / 0.96 * 0.92
+        inside = petal(u, v, TIP, HEART, EDGE)[1] > 0.5
+        line = np.zeros_like(inside)  # inside, but less than one line width from the outside
+        for reach in (width, width / 2):
+            for step in range(64):
+                turn = step * math.pi / 32
+                line |= ~np.roll(inside, (round(reach * math.sin(turn)), round(reach * math.cos(turn))), (0, 1))
+        over(img, GREY + (255 - GREY) * line[..., None], inside.astype(np.float32))
+    return img
+
+
 def chains():
     """Each path carries LIFE blossoms, one loop apart: few enough not to show as a line."""
     rnd = random.Random(11)
@@ -144,9 +172,9 @@ def stamp(canvas, flat, c, age):
     cx, cy = (x - left) * SS, (y - top) * SS  # exact centre, between two pixels
     coef = (inv[0, 0], inv[0, 1], FLAT / 2 - inv[0, 0] * cx - inv[0, 1] * cy,
             inv[1, 0], inv[1, 1], FLAT / 2 - inv[1, 0] * cx - inv[1, 1] * cy)
-    light = (0.80 + 0.20 * abs(math.cos(tilt - 0.5))) * (1.0 if squash > 0 else 0.90)
+    light = 1 if OUTLINE else (0.80 + 0.20 * abs(math.cos(tilt - 0.5))) * (1.0 if squash > 0 else 0.90)
     planes = [np.asarray(p.transform((box * SS, box * SS), Image.AFFINE, coef, Image.BILINEAR).reduce(SS))
-              for p in flat[c["kind"]]]
+              for p in flat[c["kind"], c["size"]]]
     x0, y0, x1, y1 = max(left, 0), max(top, 0), min(left + box, W), min(top + box, H)
     if x0 >= x1 or y0 >= y1:
         return
@@ -209,7 +237,7 @@ def dialog():
 
     def save(img, name):
         img.reduce(8).save(OUT / name, optimize=True)
-    pink, dark = (255, 214, 226, 255), (34, 34, 34, 255)
+    pink, dark = (255, 255, 255, 255) if OUTLINE else (255, 214, 226, 255), (34, 34, 34, 255)
     img, d = sheet(300, 36)
     d.rounded_rectangle((4, 4, 2395, 283), 136, fill=dark, outline=pink, width=12)
     save(img, "entry.png")
@@ -240,9 +268,12 @@ def main():
     for old in OUT.glob("*.png"):
         old.unlink()
     flat = {}
-    for kind, img in (("flower", draw_flower()), ("petal", draw_petal())):
-        img[..., :3] *= img[..., 3:4]  # premultiplied, so that edges stay clean
-        flat[kind] = [Image.fromarray(img[..., i]).reduce(2) for i in range(4)]
+    drawn = {} if OUTLINE else {"flower": draw_flower(), "petal": draw_petal()}
+    for _, _, flower, small, _ in LAYERS:
+        for kind, size in (("flower", flower), ("petal", small)):
+            img = (draw_outline(kind, size) if OUTLINE else drawn[kind]).copy()
+            img[..., :3] *= img[..., 3:4]  # premultiplied, so that edges stay clean
+            flat[kind, size] = [Image.fromarray(img[..., n]).reduce(2) for n in range(4)]
     dialog()
     with ProcessPoolExecutor(6) as pool:
         list(pool.map(draw_image, range(LOOP), [flat] * LOOP))
