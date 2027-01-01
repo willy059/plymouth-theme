@@ -1,0 +1,60 @@
+# Plymouth themes
+
+Boot splash themes for [Plymouth](https://www.freedesktop.org/wiki/Software/Plymouth/).
+Each theme is one folder, ready to copy.
+
+| Theme | Preview |
+|---|---|
+| [**sakura-long**](sakura-long): Japanese cherry blossoms falling on a dark grey background | ![sakura-long](previews/sakura-long.gif) |
+
+## Install
+
+Plymouth must already be installed and enabled (`splash` on the kernel command line).
+With `sakura-long` as an example:
+
+```sh
+git clone https://github.com/willy059/plymouth-theme.git
+cd plymouth-theme
+sudo cp -r sakura-long /usr/share/plymouth/themes/
+sudo plymouth-set-default-theme -R sakura-long
+```
+
+`-R` rebuilds the initramfs. Wait for it to finish before you reboot.
+
+## Try a theme without rebooting
+
+Once the theme is copied, from a desktop terminal:
+
+```sh
+./test.sh sakura-long
+```
+
+The screen switches to the theme for a few seconds, then returns to the desktop.
+
+## Uninstall
+
+Choose another theme first (`plymouth-set-default-theme --list` shows them), then remove the folder:
+
+```sh
+sudo plymouth-set-default-theme -R bgrt
+sudo rm -r /usr/share/plymouth/themes/sakura-long
+```
+
+## About the themes
+
+### sakura-long
+
+- 1920x1080 at 30 images per second, with a matching password prompt.
+- Plymouth does not stretch the animation: it fills a 1080p screen and is centred on larger
+  ones, where the blossoms fade out before the edges. 4K is untested.
+- It keeps the screen for about 6.5 seconds (measured on one computer), including about
+  1.5 seconds of plain grey while the images load. A faster boot waits for the end.
+- It uses about 1.2 GB of memory while it is shown. Not recommended with 4 GB or less.
+- The images are drawn by `sources/sakura-long/generate.py` (Python 3, NumPy, Pillow).
+  Use `END` to change the duration, and keep `LOOP = 60`: Plymouth always plays the loop in
+  2 seconds and skips images if there are more.
+
+## License
+
+Each theme has its own `LICENSE` file. `sakura-long` and its sources are
+[CC0 1.0](sakura-long/LICENSE) (public domain).
