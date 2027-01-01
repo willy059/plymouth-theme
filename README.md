@@ -8,6 +8,7 @@ Each theme is one folder, ready to copy.
 | [**sakura-long**](sakura-long): Japanese cherry blossoms falling on a dark grey background | ![sakura-long](previews/sakura-long.gif) |
 | [**sakura-outline**](sakura-outline): the same blossoms, as white outlines only | ![sakura-outline](previews/sakura-outline.gif) |
 | [**sakura-bloom**](sakura-bloom): one large outlined blossom that fills with white | ![sakura-bloom](previews/sakura-bloom.gif) |
+| [**fuji**](fuji): Mount Fuji and a pagoda in white dots, with a sun that fills with red | ![fuji](previews/fuji.gif) |
 
 ## Install
 
@@ -66,11 +67,29 @@ sudo rm -r /usr/share/plymouth/themes/sakura-long
   fill with white one by one: this always plays in full, it does not measure the progress.
 - It keeps the screen for about 6 seconds (measured on one computer). A faster boot waits
   for the end.
-- It uses about 250 MB of memory while it is shown, much less than the other two.
+- It uses about 250 MB of memory while it is shown, much less than the other sakura themes.
 - The images are drawn by `sources/sakura-bloom/generate.py` (Python 3, NumPy, Pillow).
   The size, line width and duration are at the top of the file. Keep `LOOP = 60`.
+
+### fuji
+
+- Drawn for 2560x1440, at 30 images per second, with a matching password prompt. The clouds
+  stop twinkling while a password is typed.
+- Plymouth does not resize it. On a 1080p screen the edges are cropped: the top of the spire
+  and the tree on the right are lost. On larger screens it is centred, and the drawing stops
+  before the edges. 4K is untested.
+- The dots of the clouds twinkle during the boot. Once the system is ready, the sun fills
+  with red: this always plays in full, it does not measure the progress. The sun stays grey
+  on shutdown and reboot.
+- It keeps the screen for about 4.5 seconds (measured on one computer). A faster boot waits
+  for the end.
+- It uses about 450 MB of memory while it is shown.
+- The images are drawn by `sources/fuji/generate.py` (Python 3, NumPy, OpenCV, Pillow).
+  Keep `LOOP = 60`.
+- The scene is redrawn from a [photo](https://unsplash.com/photos/aqZ3UAjs_M4) by Tianshu Liu
+  on Unsplash. The photo itself is not included.
 
 ## License
 
 Each theme has its own `LICENSE` file. `sakura-long`, `sakura-outline`,
-`sakura-bloom` and their sources are [CC0 1.0](sakura-long/LICENSE) (public domain).
+`sakura-bloom`, `fuji` and their sources are [CC0 1.0](sakura-long/LICENSE) (public domain).
