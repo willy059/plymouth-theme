@@ -8,7 +8,7 @@ Each theme is one folder, ready to copy.
 | [**sakura-long**](sakura-long): Japanese cherry blossoms falling on a dark grey background | ![sakura-long](previews/sakura-long.gif) |
 | [**sakura-outline**](sakura-outline): the same blossoms, as white outlines only | ![sakura-outline](previews/sakura-outline.gif) |
 | [**sakura-bloom**](sakura-bloom): one large outlined blossom that fills with white | ![sakura-bloom](previews/sakura-bloom.gif) |
-| [**fuji**](fuji): Mount Fuji and a pagoda in white dots, with a sun that fills with red | ![fuji](previews/fuji.gif) |
+| [**fuji**](fuji): Mount Fuji and a pagoda drawn with white dots, with a sun that turns red | ![fuji](previews/fuji.gif) |
 
 ## Install
 
@@ -73,21 +73,21 @@ sudo rm -r /usr/share/plymouth/themes/sakura-long
 
 ### fuji
 
-- Drawn for 2560x1440, at 30 images per second, with a matching password prompt. The clouds
+- Made for 2560x1440, at 30 images per second, with a matching password prompt. The clouds
   stop twinkling while a password is typed.
 - Plymouth does not resize it. On a 1080p screen the edges are cropped: the top of the spire
-  and the tree on the right are lost. On larger screens it is centred, and the drawing stops
-  before the edges. 4K is untested.
-- The dots of the clouds twinkle during the boot. Once the system is ready, the sun fills
-  with red: this always plays in full, it does not measure the progress. The sun stays grey
-  on shutdown and reboot.
-- It keeps the screen for about 4.5 seconds (measured on one computer). A faster boot waits
-  for the end.
-- It uses about 450 MB of memory while it is shown.
-- The images are drawn by `sources/fuji/generate.py` (Python 3, NumPy, OpenCV, Pillow).
-  Keep `LOOP = 60`.
-- The scene is redrawn from a [photo](https://unsplash.com/photos/aqZ3UAjs_M4) by Tianshu Liu
-  on Unsplash. The photo itself is not included.
+  and most of the tree on the right are lost. On larger screens it is centred, with plain grey
+  around it. 4K is untested.
+- The dots of the clouds twinkle during the boot. Once the system is ready, the sun and its
+  rays turn red from the centre outwards: this always plays in full, it does not measure the
+  progress. The sun stays white on shutdown and reboot.
+- It keeps the screen for about 5 seconds (measured on one computer). A faster boot waits for
+  the end.
+- It uses about 480 MB of memory while it is shown.
+- The drawing was generated with ChatGPT from a [photo](https://unsplash.com/photos/aqZ3UAjs_M4)
+  by Tianshu Liu on Unsplash. The photo itself is not included.
+- `sources/fuji/generate.py` (Python 3, NumPy, OpenCV, Pillow) cleans the drawing and animates
+  it. Keep `LOOP = 60`.
 
 ## License
 
