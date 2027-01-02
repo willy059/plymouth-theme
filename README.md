@@ -9,6 +9,7 @@ Each theme is one folder, ready to copy.
 | [**sakura-outline**](sakura-outline): the same blossoms, as white outlines only | ![sakura-outline](previews/sakura-outline.gif) |
 | [**sakura-bloom**](sakura-bloom): one large outlined blossom that fills with white | ![sakura-bloom](previews/sakura-bloom.gif) |
 | [**fuji**](fuji): Mount Fuji and a pagoda drawn with white dots, with a sun that turns red | ![fuji](previews/fuji.gif) |
+| [**sakura-pulse**](sakura-pulse): waves of light through a cherry blossom made of dots, which fills with red | ![sakura-pulse](previews/sakura-pulse.gif) |
 
 ## Install
 
@@ -89,7 +90,21 @@ sudo rm -r /usr/share/plymouth/themes/sakura-long
 - `sources/fuji/generate.py` (Python 3, NumPy, OpenCV, Pillow) cleans the drawing and animates
   it. Keep `LOOP = 60`.
 
+### sakura-pulse
+
+- 1000x1000 at 30 images per second, centred on plain grey, with a matching password prompt.
+  The blossom is hidden while a password is typed. It fits whole on 1080p and 1440p screens;
+  on larger ones it looks smaller. 4K is untested.
+- The dots never move: only their size and brightness change. Once the system is ready, the
+  blossom fills with red: this always plays in full, it does not measure the progress. It
+  stays white on shutdown and reboot.
+- It keeps the screen for about 4.5 seconds (measured on one computer). A faster boot waits
+  for the end.
+- It uses about 490 MB of memory while it is shown.
+- The images are drawn by `sources/sakura-pulse/generate.py` (Python 3, NumPy, SciPy, Pillow).
+  Keep `LOOP = 60`.
+
 ## License
 
 Each theme has its own `LICENSE` file. `sakura-long`, `sakura-outline`,
-`sakura-bloom`, `fuji` and their sources are [CC0 1.0](sakura-long/LICENSE) (public domain).
+`sakura-bloom`, `fuji`, `sakura-pulse` and their sources are [CC0 1.0](sakura-long/LICENSE) (public domain).
