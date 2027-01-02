@@ -11,6 +11,7 @@ Each theme is one folder, ready to copy.
 | [**fuji**](fuji): Mount Fuji and a pagoda drawn with white dots, with a sun that turns red | ![fuji](previews/fuji.gif) |
 | [**sakura-pulse**](sakura-pulse): waves of light through a cherry blossom made of dots, which fills with red | ![sakura-pulse](previews/sakura-pulse.gif) |
 | [**nami**](nami): a sea of traditional Japanese waves made of dots, from which a red sun rises | ![nami](previews/nami.gif) |
+| [**daruma**](daruma): a rocking Japanese lucky doll, which gets its second eye when the computer has started | ![daruma](previews/daruma.gif) |
 
 ## Install
 
@@ -117,6 +118,21 @@ sudo rm -r /usr/share/plymouth/themes/sakura-long
   for the end.
 - It uses about 510 MB of memory while it is shown.
 - The images are drawn by `sources/nami/generate.py` (Python 3, NumPy, SciPy, Pillow).
+  Keep `LOOP = 60`.
+
+### daruma
+
+- A daruma is a Japanese roly-poly doll: one eye is painted when making a wish, the other when
+  it comes true. Here, the wish is that the computer starts.
+- 1000x1000 at 30 images per second, centred on plain grey, with a matching password prompt.
+  The doll is hidden while a password is typed. It fits whole on 1080p and 1440p screens; on
+  larger ones it looks smaller. 4K is untested.
+- Once the system is ready, the doll turns red and its second eye is painted: this always plays
+  in full, it does not measure the progress. It stays white on shutdown and reboot.
+- It keeps the screen for about 4.5 seconds (measured on one computer). A faster boot waits
+  for the end.
+- It uses about 510 MB of memory while it is shown.
+- The images are drawn by `sources/daruma/generate.py` (Python 3, NumPy, SciPy, Pillow).
   Keep `LOOP = 60`.
 
 ## License
