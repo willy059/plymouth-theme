@@ -10,6 +10,7 @@ Each theme is one folder, ready to copy.
 | [**sakura-bloom**](sakura-bloom): one large outlined blossom that fills with white | ![sakura-bloom](previews/sakura-bloom.gif) |
 | [**fuji**](fuji): Mount Fuji and a pagoda drawn with white dots, with a sun that turns red | ![fuji](previews/fuji.gif) |
 | [**sakura-pulse**](sakura-pulse): waves of light through a cherry blossom made of dots, which fills with red | ![sakura-pulse](previews/sakura-pulse.gif) |
+| [**nami**](nami): a sea of traditional Japanese waves made of dots, from which a red sun rises | ![nami](previews/nami.gif) |
 
 ## Install
 
@@ -104,7 +105,29 @@ sudo rm -r /usr/share/plymouth/themes/sakura-long
 - The images are drawn by `sources/sakura-pulse/generate.py` (Python 3, NumPy, SciPy, Pillow).
   Keep `LOOP = 60`.
 
+### nami
+
+- 1000x1000 at 30 images per second, centred on plain grey, with a matching password prompt.
+  The sea is hidden while a password is typed. It fits whole on 1080p and 1440p screens; on
+  larger ones it looks smaller. 4K is untested.
+- The dots never move: only their size and brightness change. Once the system is ready, the
+  sun rises and is reflected in the sea: this always plays in full, it does not measure the
+  progress. There is no sunrise on shutdown and reboot.
+- It keeps the screen for about 5 seconds (measured on one computer). A faster boot waits
+  for the end.
+- It uses about 510 MB of memory while it is shown.
+- The images are drawn by `sources/nami/generate.py` (Python 3, NumPy, SciPy, Pillow).
+  Keep `LOOP = 60`.
+
 ## License
 
-Each theme has its own `LICENSE` file. `sakura-long`, `sakura-outline`,
-`sakura-bloom`, `fuji`, `sakura-pulse` and their sources are [CC0 1.0](sakura-long/LICENSE) (public domain).
+The themes, their sources and their previews are under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), by willy059.
+You can use, change and share them, even commercially, if you:
+
+- credit `willy059` with a link to this repository, and say what you changed;
+- share your modified versions under the same license.
+
+Each theme folder has its own `LICENSE` file: keep it when you share a theme.
+
+Earlier versions, up to commit `3016615`, were published under CC0 1.0 and remain so.

@@ -1,0 +1,46 @@
+[Plymouth Theme]
+Name=Nami
+Description=Japanese waves made of dots, from which a red sun rises
+ModuleName=two-step
+
+[two-step]
+Font=Sans 12
+TitleFont=Sans 30
+ImageDir=/usr/share/plymouth/themes/nami
+HorizontalAlignment=.5
+VerticalAlignment=.5
+DialogHorizontalAlignment=.5
+DialogVerticalAlignment=.25
+TitleHorizontalAlignment=.5
+TitleVerticalAlignment=.2
+Transition=none
+TransitionDuration=0.0
+BackgroundStartColor=0x161616
+BackgroundEndColor=0x161616
+ProgressBarBackgroundColor=0x303030
+ProgressBarForegroundColor=0xffffff
+MessageBelowAnimation=true
+
+[boot-up]
+UseEndAnimation=true
+
+[shutdown]
+UseEndAnimation=false
+
+[reboot]
+UseEndAnimation=false
+
+[updates]
+SuppressMessages=true
+UseProgressBar=true
+ProgressBarShowPercentComplete=true
+
+[system-upgrade]
+SuppressMessages=true
+UseProgressBar=true
+ProgressBarShowPercentComplete=true
+
+[firmware-upgrade]
+SuppressMessages=true
+UseProgressBar=true
+ProgressBarShowPercentComplete=true
